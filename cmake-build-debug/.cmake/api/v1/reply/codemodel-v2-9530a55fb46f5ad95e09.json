@@ -1,0 +1,60 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.27"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "cDeomo",
+					"targetIndexes" : 
+					[
+						0
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "cDeomo::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-cDeomo-Debug-21cd81b91dae99cc4c1b.json",
+					"name" : "cDeomo",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "D:/\u4e0b\u8f7d/\u63a5\u5355\u4e34\u65f6\u5b58\u50a8/6COM2014-0901-2025/cDeomo/cmake-build-debug",
+		"source" : "D:/\u4e0b\u8f7d/\u63a5\u5355\u4e34\u65f6\u5b58\u50a8/6COM2014-0901-2025/cDeomo"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}
