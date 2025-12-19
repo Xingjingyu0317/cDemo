@@ -241,31 +241,32 @@ int main(int argc, char* argv[]) {
     
     while (getline(input_file, line)) {
         if (isDateLine(line)) {
-            // 如果有上一天的数据,先输出
+            // 先输出上一天的数据
             if (!current_date.empty() && stats.total_deliveries > 0) {
                 cout << "\n--- End of " << current_date << " ---" << endl;
                 writeDailyStats(output_filename, stats);
             }
             
-            // 开始新的一天
+            // 开始新的
             current_date = line;
             output_filename = parseDateToFilename(line);
             cout << "\nDate: " << current_date << endl;
             cout << "Output file: " << output_filename << endl;
             cout << "---" << endl;
             
+            // 重置所有快递员状态
+            for (Delivery_Rider* rider : riders) {
+                rider->resetDaily();
+            }
+            
+            // 重置统计数据
+            stats = DailyStats();
+            
             order_count = 0;
             
-        } else if (!line.empty() && order_count < 10) {  // 限制每天处理10个订单用于测试
+        } else if (!line.empty()) {
             Order order = parseOrderLine(line);
-            bool assigned = assignOrder(riders, order, stats);
-            
-            cout << "Order " << (order_count + 1) 
-                 << ": " << order.time << "min, " 
-                 << order.distance << "mi -> "
-                 << (assigned ? "OK" : "MISSED") << endl;
-            
-            order_count++;
+            assignOrder(riders, order, stats);
         }
     }
     
