@@ -1,39 +1,101 @@
 #include <iostream>
+#include <fstream>
+#include <string>
+#include <vector>
+#include <deque>
 #include "delivery_rider.h"
 #include "moped_rider.h"
 #include "bicycle_rider.h"
 
+using namespace std;
+
 /**
- * test main
+ * 订单数据结构
+ */
+struct Order {
+    int time;
+    double distance;
+    bool is_priority;
+};
+
+/**
+ * 每日统计数据
+ */
+struct DailyStats {
+    int total_deliveries;
+    int bicycle_deliveries;
+    int moped_deliveries;
+    int missed_orders;
+    double total_money;
+    double bicycle_money;
+    double moped_money;
+    
+    DailyStats() : total_deliveries(0), bicycle_deliveries(0), 
+        moped_deliveries(0), missed_orders(0),
+        total_money(0.0), bicycle_money(0.0), moped_money(0.0) {}
+};
+
+/**
+ * 初始化快递员队列
+ */
+deque<Delivery_Rider*> initializeRiders() {
+    deque<Delivery_Rider*> riders;
+    
+    riders.push_back(new Moped_Rider("Anne", 32.0));
+    riders.push_back(new Moped_Rider("Jim", 28.0));
+    riders.push_back(new Bicycle_Rider("Sue", 4.0, 23.0));
+    riders.push_back(new Bicycle_Rider("Bill", 5.0, 17.0));
+    riders.push_back(new Moped_Rider("James", 25.0));
+    riders.push_back(new Moped_Rider("Amy", 24.0));
+    riders.push_back(new Moped_Rider("Bob", 27.0));
+    riders.push_back(new Bicycle_Rider("Steve", 3.0, 21.0));
+    
+    return riders;
+}
+
+/**
+ * 清理快递员队列
+ */
+void cleanupRiders(deque<Delivery_Rider*>& riders) {
+    for (Delivery_Rider* rider : riders) {
+        delete rider;
+    }
+    riders.clear();
+}
+
+/**
+ * 主程序
  */
 int main(int argc, char* argv[]) {
-    // 测试自行车快递员Sue (速度4mph, 最大23英里)
-    Bicycle_Rider sue("Sue", 4.0, 23.0);
+    if (argc != 2) {
+        cerr << "Usage: " << argv[0] << " <input_file>" << endl;
+        return 1;
+    }
     
-    std::cout << "Rider: " << sue.getName() << std::endl;
-    std::cout << "Speed: " << sue.getSpeed() << " mph" << std::endl;
-    std::cout << "Max daily miles: " << sue.getMaxMiles() << std::endl;
+    ifstream input_file(argv[1]);
+    if (!input_file.is_open()) {
+        cerr << "Error: Cannot open file " << argv[1] << endl;
+        return 1;
+    }
     
-    // 测试距离限制
-    std::cout << "\n--- Testing distance limit ---" << std::endl;
-    std::cout << "Can deliver 1.5 miles: " << (sue.canDeliver(1.5) ? "Yes" : "No") << std::endl;
-    std::cout << "Can deliver 2.5 miles: " << (sue.canDeliver(2.5) ? "Yes" : "No") << std::endl;
+    deque<Delivery_Rider*> riders = initializeRiders();
     
-    // 测试里程累计
-    std::cout << "\n--- Testing mileage limit ---" << std::endl;
-    sue.addMiles(10.0);
-    std::cout << "After 10 miles, current: " << sue.getCurrentMiles() << std::endl;
-    std::cout << "Can deliver 1.5 miles: " << (sue.canDeliver(1.5) ? "Yes" : "No") << std::endl;
+    cout << "Initialized " << riders.size() << " riders:" << endl;
+    for (Delivery_Rider* rider : riders) {
+        cout << "  " << rider->getName() 
+             << " (Speed: " << rider->getSpeed() << " mph)" << endl;
+    }
     
-    sue.addMiles(10.0);
-    std::cout << "After 20 miles total, current: " << sue.getCurrentMiles() << std::endl;
-    std::cout << "Can deliver 1.5 miles: " << (sue.canDeliver(1.5) ? "Yes" : "No") << std::endl;
+    // 测试读取
+    string line;
+    int line_count = 0;
+    while (getline(input_file, line) && line_count < 5) {
+        cout << "Read: " << line << endl;
+        line_count++;
+    }
     
-    // 测试重置
-    std::cout << "\n--- Testing reset ---" << std::endl;
-    sue.resetDaily();
-    std::cout << "After reset, current miles: " << sue.getCurrentMiles() << std::endl;
-    std::cout << "Can deliver 1.5 miles: " << (sue.canDeliver(1.5) ? "Yes" : "No") << std::endl;
+    input_file.close();
+    cleanupRiders(riders);
     
     return 0;
 }
