@@ -5,7 +5,7 @@
 
 /**
  * 自行车快递员类
- * 有距离限制和每日里程限制
+ * 有距离限制和每日里程的限制
  */
 class Bicycle_Rider : public Delivery_Rider {
 public:
@@ -21,7 +21,7 @@ public:
     
     /**
      * 检查是否能配送指定距离
-     * 自行车单程不能超过2英里,且不能超过每日里程限制
+     * 自行车单程不能超过2英里 不能超过每日里程限制
      */
     bool canDeliver(double distance) const override;
     

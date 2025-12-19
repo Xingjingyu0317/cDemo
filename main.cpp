@@ -54,6 +54,65 @@ deque<Delivery_Rider*> initializeRiders() {
 }
 
 /**
+ * 检查字符串是不是日期格式
+ */
+bool isDateLine(const string& line) {
+    if (line.length() < 10) return false;
+    return (line.find('/') != string::npos);
+}
+
+/**
+ * 将时间转换为分钟
+ */
+int parseTimeToMinutes(const string& time_str) {
+    size_t dot_pos = time_str.find('.');
+    if (dot_pos == string::npos) return 0;
+    
+    int hours = stoi(time_str.substr(0, dot_pos));
+    int minutes = stoi(time_str.substr(dot_pos + 1));
+    
+    return hours * 60 + minutes;
+}
+
+/**
+ * 解析日期并生成输出文件名
+ */
+string parseDateToFilename(const string& date_str) {
+    string day = date_str.substr(0, 2);
+    string month = date_str.substr(3, 2);
+    string year = date_str.substr(6, 4);
+    
+    return day + month + year + ".dat";
+}
+
+/**
+ * 解析订单行
+ */
+Order parseOrderLine(const string& line) {
+    Order order;
+    
+    size_t first_colon = line.find(':');
+    size_t second_colon = line.find(':', first_colon + 1);
+    
+    if (first_colon == string::npos || second_colon == string::npos) {
+        order.time = 0;
+        order.distance = 0.0;
+        order.is_priority = false;
+        return order;
+    }
+    
+    string time_str = line.substr(0, first_colon);
+    string distance_str = line.substr(first_colon + 1, second_colon - first_colon - 1);
+    string type_str = line.substr(second_colon + 1);
+    
+    order.time = parseTimeToMinutes(time_str);
+    order.distance = stod(distance_str);
+    order.is_priority = (type_str.find("Priority") != string::npos);
+    
+    return order;
+}
+
+/**
  * 清理快递员队列
  */
 void cleanupRiders(deque<Delivery_Rider*>& riders) {
@@ -80,17 +139,22 @@ int main(int argc, char* argv[]) {
     
     deque<Delivery_Rider*> riders = initializeRiders();
     
-    cout << "Initialized " << riders.size() << " riders:" << endl;
-    for (Delivery_Rider* rider : riders) {
-        cout << "  " << rider->getName() 
-             << " (Speed: " << rider->getSpeed() << " mph)" << endl;
-    }
-    
-    // 测试读取
+    // 测试解析功能
     string line;
     int line_count = 0;
-    while (getline(input_file, line) && line_count < 5) {
-        cout << "Read: " << line << endl;
+    
+    cout << "=== Testing Parsing Functions ===" << endl << endl;
+    
+    while (getline(input_file, line) && line_count < 10) {
+        if (isDateLine(line)) {
+            string filename = parseDateToFilename(line);
+            cout << "Date: " << line << " -> Output file: " << filename << endl;
+        } else if (!line.empty()) {
+            Order order = parseOrderLine(line);
+            cout << "Order: Time=" << order.time << "min, Distance=" 
+                 << order.distance << "mi, Priority=" 
+                 << (order.is_priority ? "Yes" : "No") << endl;
+        }
         line_count++;
     }
     
