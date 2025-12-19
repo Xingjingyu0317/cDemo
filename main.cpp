@@ -181,6 +181,30 @@ bool assignOrder(deque<Delivery_Rider*>& riders, const Order& order, DailyStats&
 }
 
 /**
+ * 将每日统计写入文件
+ */
+void writeDailyStats(const string& filename, const DailyStats& stats) {
+    ofstream output_file(filename);
+    
+    if (!output_file.is_open()) {
+        cerr << "Error: Cannot create output file " << filename << endl;
+        return;
+    }
+    
+    output_file << "Total deliveries: " << stats.total_deliveries << endl;
+    output_file << "Total money: " << stats.total_money << endl;
+    output_file << "Bicycle deliveries: " << stats.bicycle_deliveries << endl;
+    output_file << "Bicycle money: " << stats.bicycle_money << endl;
+    output_file << "Moped deliveries: " << stats.moped_deliveries << endl;
+    output_file << "Moped money: " << stats.moped_money << endl;
+    output_file << "Missed orders: " << stats.missed_orders << endl;
+    
+    output_file.close();
+    
+    cout << "Output written to: " << filename << endl;
+}
+
+/**
  * 清理快递员队列
  */
 void cleanupRiders(deque<Delivery_Rider*>& riders) {
@@ -209,35 +233,47 @@ int main(int argc, char* argv[]) {
     DailyStats stats;
     
     string line;
+    string current_date;
+    string output_filename;
     int order_count = 0;
     
-    cout << "=== Testing Order Assignment ===" << endl << endl;
+    cout << "=== Processing Orders ===" << endl << endl;
     
     while (getline(input_file, line)) {
         if (isDateLine(line)) {
-            cout << "\nDate: " << line << endl;
-            cout << "---" << endl;
-        } else if (!line.empty() && order_count < 15) {
-            Order order = parseOrderLine(line);
+            // 如果有上一天的数据,先输出
+            if (!current_date.empty() && stats.total_deliveries > 0) {
+                cout << "\n--- End of " << current_date << " ---" << endl;
+                writeDailyStats(output_filename, stats);
+            }
             
+            // 开始新的一天
+            current_date = line;
+            output_filename = parseDateToFilename(line);
+            cout << "\nDate: " << current_date << endl;
+            cout << "Output file: " << output_filename << endl;
+            cout << "---" << endl;
+            
+            order_count = 0;
+            
+        } else if (!line.empty() && order_count < 10) {  // 限制每天处理10个订单用于测试
+            Order order = parseOrderLine(line);
             bool assigned = assignOrder(riders, order, stats);
             
             cout << "Order " << (order_count + 1) 
-                 << ": Time=" << order.time 
-                 << "min, Dist=" << order.distance 
-                 << "mi, " << (order.is_priority ? "Priority" : "Standard")
-                 << " -> " << (assigned ? "Assigned" : "MISSED") << endl;
+                 << ": " << order.time << "min, " 
+                 << order.distance << "mi -> "
+                 << (assigned ? "OK" : "MISSED") << endl;
             
             order_count++;
         }
     }
     
-    cout << "\n=== Statistics ===" << endl;
-    cout << "Total deliveries: " << stats.total_deliveries << endl;
-    cout << "Bicycle deliveries: " << stats.bicycle_deliveries << endl;
-    cout << "Moped deliveries: " << stats.moped_deliveries << endl;
-    cout << "Missed orders: " << stats.missed_orders << endl;
-    cout << "Total money: " << stats.total_money << endl;
+    // 输出最后一天的统计
+    if (!current_date.empty() && stats.total_deliveries > 0) {
+        cout << "\n--- End of " << current_date << " ---" << endl;
+        writeDailyStats(output_filename, stats);
+    }
     
     input_file.close();
     cleanupRiders(riders);
