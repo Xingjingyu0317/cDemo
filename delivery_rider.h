@@ -4,59 +4,57 @@
 #include <string>
 
 /**
- * 快递员基类
+ * The basic category of couriers
  */
 class Delivery_Rider {
 public:
     /**
-     * 构造函数
+     * constructor
      */
     Delivery_Rider(std::string rider_name, double rider_speed);
     
     /**
-     * 虚析构函数
+     * destructor
      */
     virtual ~Delivery_Rider();
     
     /**
-     * 获取快递员姓名
+     * Get the name of the Courier
      */
     std::string getName() const;
     
     /**
-     * 获取速度(mph)
+     * get speed(mph)
      */
     double getSpeed() const;
     
     /**
-     * 获取下次可用时间(分钟)
+     * Get the next available time (minutes)
      */
     int getAvailableTime() const;
     
     /**
-     * 设置下次可用时间
+     * Set the next available time
      */
     void setAvailableTime(int time);
     
     /**
-     * 检查指定时间是否可用
-     * 返回true表示可以接单
+     * Check whether the specified time is available
      */
     bool isAvailableAt(int order_time) const;
     
     /**
-     * 计算配送时间(分钟)
-     * 返回往返所需时间
+     * Calculate the delivery time (in minutes
      */
     double calculateDeliveryTime(double distance) const;
     
     /**
-     * 检查是否能配送指定距离
+     * Check whether it can be delivered to the specified distance
      */
     virtual bool canDeliver(double distance) const;
     
     /**
-     * 重置每日状态
+     * Reset the daily status
      */
     virtual void resetDaily();
 

@@ -4,23 +4,23 @@
 #include "delivery_rider.h"
 
 /**
- * 摩托车快递员类
+ * Motorcycle Courier category
  */
 class Moped_Rider : public Delivery_Rider {
 public:
     /**
-     * 构造函数
+     * constructor
      */
     Moped_Rider(std::string rider_name, double rider_speed);
     
     /**
-     * 析构函数
+     * destructor
      */
     ~Moped_Rider();
     
     /**
-     * 检查是否能配送指定距离
-     * 摩托车没有距离限制
+     * Check whether it can be delivered to the specified distance
+     * Motorcycles have no distance limit
      */
     bool canDeliver(double distance) const override;
 };

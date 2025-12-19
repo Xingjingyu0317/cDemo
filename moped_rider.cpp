@@ -1,21 +1,21 @@
 #include "moped_rider.h"
 
 /**
- * 构造函数
+ * constructor
  */
 Moped_Rider::Moped_Rider(std::string rider_name, double rider_speed) 
     : Delivery_Rider(rider_name, rider_speed) {
 }
 
 /**
- * 析构函数
+ * destructor
  */
 Moped_Rider::~Moped_Rider() {
 }
 
 /**
- * 检查是否能配送
- * 摩托车可以配送任何距离
+ * Check if it can be delivered
+ * Motorcycles can be delivered over any distance
  */
 bool Moped_Rider::canDeliver(double distance) const {
     return true;

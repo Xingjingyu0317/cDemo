@@ -1,71 +1,71 @@
 #include "delivery_rider.h"
 
 /**
- * 构造函数
+ * constructor
  */
 Delivery_Rider::Delivery_Rider(std::string rider_name, double rider_speed) 
     : name(rider_name), speed(rider_speed), available_time(0) {
 }
 
 /**
- * 虚析构函数
+ * destructor
  */
 Delivery_Rider::~Delivery_Rider() {
 }
 
 /**
- * 获取快递员姓名
+ * Get the name of the Courier
  */
 std::string Delivery_Rider::getName() const {
     return name;
 }
 
 /**
- * 获取速度
+ * get speed
  */
 double Delivery_Rider::getSpeed() const {
     return speed;
 }
 
 /**
- * 获取下次可用时间
+ * Get the next available time
  */
 int Delivery_Rider::getAvailableTime() const {
     return available_time;
 }
 
 /**
- * 设置下次可用时间
+ * Set the next available time
  */
 void Delivery_Rider::setAvailableTime(int time) {
     available_time = time;
 }
 
 /**
- * 检查指定时间是否可用
+ * Check whether the specified time is available
  */
 bool Delivery_Rider::isAvailableAt(int order_time) const {
     return order_time >= available_time;
 }
 
 /**
- * 计算配送时间
- * 往返距离是单程的2倍
+ * Calculate the delivery time
+ * The round-trip distance is twice that of a one-way trip
  */
 double Delivery_Rider::calculateDeliveryTime(double distance) const {
     return (distance * 2.0 / speed) * 60.0;
 }
 
 /**
- * 检查是否能配送
- * 基类默认可以配送任何距离
+ * Check if it can be delivered
+ * The base class can be delivered to any distance by default
  */
 bool Delivery_Rider::canDeliver(double distance) const {
     return true;
 }
 
 /**
- * 重置每日状态
+ * Reset the daily status
  */
 void Delivery_Rider::resetDaily() {
     available_time = 0;

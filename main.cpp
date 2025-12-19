@@ -10,7 +10,7 @@
 using namespace std;
 
 /**
- * 订单数据结构
+ * Order data structure
  */
 struct Order {
     int time;
@@ -19,7 +19,7 @@ struct Order {
 };
 
 /**
- * 每日统计数据
+ * Daily statistics
  */
 struct DailyStats {
     int total_deliveries;
@@ -36,7 +36,7 @@ struct DailyStats {
 };
 
 /**
- * 初始化快递员队列
+ * Initialize the Courier queue
  */
 deque<Delivery_Rider*> initializeRiders() {
     deque<Delivery_Rider*> riders;
@@ -54,7 +54,7 @@ deque<Delivery_Rider*> initializeRiders() {
 }
 
 /**
- * 检查字符串是不是日期格式
+ * Check if the string is in date format
  */
 bool isDateLine(const string& line) {
     if (line.length() < 10) return false;
@@ -62,7 +62,7 @@ bool isDateLine(const string& line) {
 }
 
 /**
- * 将时间转换为分钟
+ * Convert time to minutes
  */
 int parseTimeToMinutes(const string& time_str) {
     size_t dot_pos = time_str.find('.');
@@ -75,7 +75,7 @@ int parseTimeToMinutes(const string& time_str) {
 }
 
 /**
- * 解析日期并生成输出文件名
+ * Parse the date and generate the output file name
  */
 string parseDateToFilename(const string& date_str) {
     string day = date_str.substr(0, 2);
@@ -86,7 +86,7 @@ string parseDateToFilename(const string& date_str) {
 }
 
 /**
- * 解析订单行
+ * Parse the order line
  */
 Order parseOrderLine(const string& line) {
     Order order;
@@ -113,7 +113,7 @@ Order parseOrderLine(const string& line) {
 }
 
 /**
- * 找可用的摩托车快递员
+ * Find available motorcycle couriers
  */
 Delivery_Rider* findAvailableMoped(deque<Delivery_Rider*>& riders, int order_time, double distance) {
     for (size_t i = 0; i < riders.size(); i++) {
@@ -128,7 +128,7 @@ Delivery_Rider* findAvailableMoped(deque<Delivery_Rider*>& riders, int order_tim
 }
 
 /**
- * 找可用的快递员(摩托车或自行车)
+ * Find an available Courier (motorcycle or bicycle)
  */
 Delivery_Rider* findAvailableRider(deque<Delivery_Rider*>& riders, int order_time, double distance) {
     for (size_t i = 0; i < riders.size(); i++) {
@@ -142,7 +142,7 @@ Delivery_Rider* findAvailableRider(deque<Delivery_Rider*>& riders, int order_tim
 }
 
 /**
- * 分配订单给快递员
+ * Assign orders to couriers
  */
 bool assignOrder(deque<Delivery_Rider*>& riders, const Order& order, DailyStats& stats) {
     Delivery_Rider* assigned_rider = nullptr;
@@ -158,12 +158,12 @@ bool assignOrder(deque<Delivery_Rider*>& riders, const Order& order, DailyStats&
         return false;
     }
     
-    // 计算配送时间并更新快递员可用时间
+    // Calculate the delivery time and update the available time of the Courier
     double delivery_time = assigned_rider->calculateDeliveryTime(order.distance);
     int new_available_time = order.time + static_cast<int>(delivery_time);
     assigned_rider->setAvailableTime(new_available_time);
     
-    // 更新自行车里程
+    // Update bicycle mileage
     Bicycle_Rider* bicycle = dynamic_cast<Bicycle_Rider*>(assigned_rider);
     if (bicycle) {
         bicycle->addMiles(order.distance * 2.0);
@@ -181,7 +181,7 @@ bool assignOrder(deque<Delivery_Rider*>& riders, const Order& order, DailyStats&
 }
 
 /**
- * 将每日统计写入文件
+ * Write the daily statistics into the file
  */
 void writeDailyStats(const string& filename, const DailyStats& stats) {
     ofstream output_file(filename);
@@ -205,7 +205,7 @@ void writeDailyStats(const string& filename, const DailyStats& stats) {
 }
 
 /**
- * 清理快递员队列
+ * Clear the queue of couriers
  */
 void cleanupRiders(deque<Delivery_Rider*>& riders) {
     for (Delivery_Rider* rider : riders) {
@@ -215,7 +215,7 @@ void cleanupRiders(deque<Delivery_Rider*>& riders) {
 }
 
 /**
- * 主程序
+ * main
  */
 int main(int argc, char* argv[]) {
     if (argc != 2) {
@@ -235,34 +235,31 @@ int main(int argc, char* argv[]) {
     string line;
     string current_date;
     string output_filename;
-    int order_count = 0;
     
     cout << "=== Processing Orders ===" << endl << endl;
     
     while (getline(input_file, line)) {
         if (isDateLine(line)) {
-            // 先输出上一天的数据
+            // output the data of the previous day
             if (!current_date.empty() && stats.total_deliveries > 0) {
                 cout << "\n--- End of " << current_date << " ---" << endl;
                 writeDailyStats(output_filename, stats);
             }
             
-            // 开始新的
+            // start a new day
             current_date = line;
             output_filename = parseDateToFilename(line);
             cout << "\nDate: " << current_date << endl;
             cout << "Output file: " << output_filename << endl;
             cout << "---" << endl;
             
-            // 重置所有快递员状态
+            // Reset the status of all couriers
             for (Delivery_Rider* rider : riders) {
                 rider->resetDaily();
             }
             
-            // 重置统计数据
+            // Reset the statistics
             stats = DailyStats();
-            
-            order_count = 0;
             
         } else if (!line.empty()) {
             Order order = parseOrderLine(line);
@@ -270,7 +267,7 @@ int main(int argc, char* argv[]) {
         }
     }
     
-    // 输出最后一天的统计
+    // Output the statistics of the last day
     if (!current_date.empty() && stats.total_deliveries > 0) {
         cout << "\n--- End of " << current_date << " ---" << endl;
         writeDailyStats(output_filename, stats);

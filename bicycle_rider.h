@@ -4,44 +4,44 @@
 #include "delivery_rider.h"
 
 /**
- * 自行车快递员类
- * 有距离限制和每日里程的限制
+ * Bicycle Courier category
+ * There are distance restrictions and daily mileage limits
  */
 class Bicycle_Rider : public Delivery_Rider {
 public:
     /**
-     * 构造函数
+     * constructor
      */
     Bicycle_Rider(std::string rider_name, double rider_speed, double max_miles);
     
     /**
-     * 析构函数
+     * destructor
      */
     ~Bicycle_Rider();
     
     /**
-     * 检查是否能配送指定距离
-     * 自行车单程不能超过2英里 不能超过每日里程限制
+     * Check whether it can be delivered to the specified distance
+     * Bicycles cannot travel more than 2 miles one way or exceed the daily mileage limit
      */
     bool canDeliver(double distance) const override;
     
     /**
-     * 累加行驶里程(往返)
+     * Cumulative mileage (round trip)
      */
     void addMiles(double miles);
     
     /**
-     * 获取当前已行驶里程
+     * Get the current mileage driven
      */
     double getCurrentMiles() const;
     
     /**
-     * 获取最大每日里程
+     * Get the maximum daily mileage
      */
     double getMaxMiles() const;
     
     /**
-     * 重置每日状态
+     * Reset the daily status
      */
     void resetDaily() override;
 

@@ -1,7 +1,7 @@
 #include "bicycle_rider.h"
 
 /**
- * 构造函数
+ * constructor
  */
 Bicycle_Rider::Bicycle_Rider(std::string rider_name, double rider_speed, double max_miles) 
     : Delivery_Rider(rider_name, rider_speed), 
@@ -10,21 +10,21 @@ Bicycle_Rider::Bicycle_Rider(std::string rider_name, double rider_speed, double 
 }
 
 /**
- * 析构函数
+ * destructor
  */
 Bicycle_Rider::~Bicycle_Rider() {
 }
 
 /**
- * 检查是否能配送
+ * Check if it can be delivered
  */
 bool Bicycle_Rider::canDeliver(double distance) const {
-    // 单程距离不能超过2英里
+    // The one-way distance cannot exceed 2 miles
     if (distance > 2.0) {
         return false;
     }
     
-    // 往返里程不能导致超过每日限制
+    // Round-trip mileage cannot result in exceeding the daily limit
     double round_trip = distance * 2.0;
     if (current_miles + round_trip > max_daily_miles) {
         return false;
@@ -34,28 +34,28 @@ bool Bicycle_Rider::canDeliver(double distance) const {
 }
 
 /**
- * 累加行驶里程
+ * Accumulate the mileage driven
  */
 void Bicycle_Rider::addMiles(double miles) {
     current_miles += miles;
 }
 
 /**
- * 获取当前里程
+ * Get the current mileage
  */
 double Bicycle_Rider::getCurrentMiles() const {
     return current_miles;
 }
 
 /**
- * 获取最大里程
+ * Get the maximum mileage
  */
 double Bicycle_Rider::getMaxMiles() const {
     return max_daily_miles;
 }
 
 /**
- * 重置每日状态
+ * Reset the daily status
  */
 void Bicycle_Rider::resetDaily() {
     Delivery_Rider::resetDaily();

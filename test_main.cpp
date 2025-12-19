@@ -5,7 +5,7 @@
 #include "bicycle_rider.h"
 
 /**
- * 快递员基本信息测试(姓名、速度、时间)
+ * Courier Basic Information Test (Name, Speed, Time)
  */
 TEST_CASE("Delivery_Rider basic functions", "[delivery_rider]") {
     Delivery_Rider* rider = new Moped_Rider("Test", 30.0);
@@ -30,7 +30,7 @@ TEST_CASE("Delivery_Rider basic functions", "[delivery_rider]") {
 }
 
 /**
- * 摩托车快递员测试(可以送任何距离)
+ * Motorcycle Courier Test (Can deliver any distance)
  */
 TEST_CASE("Moped_Rider functions", "[moped_rider]") {
     Moped_Rider moped("Anne", 32.0);
@@ -43,7 +43,7 @@ TEST_CASE("Moped_Rider functions", "[moped_rider]") {
 }
 
 /**
- * 自行车距离限制测试(超过2英里不能送)
+ * Bicycle distance limit test (Bicycles over 2 miles cannot be delivered)
  */
 TEST_CASE("Bicycle_Rider distance limit", "[bicycle_rider]") {
     Bicycle_Rider bike("Sue", 4.0, 23.0);
@@ -57,7 +57,7 @@ TEST_CASE("Bicycle_Rider distance limit", "[bicycle_rider]") {
 }
 
 /**
- * 自行车每日里程测试(累计里程和每日限制)
+ * Daily mileage test for bicycles (cumulative mileage and daily limit)
  */
 TEST_CASE("Bicycle_Rider mileage tracking", "[bicycle_rider]") {
     Bicycle_Rider bike("Sue", 4.0, 23.0);
@@ -89,7 +89,7 @@ TEST_CASE("Bicycle_Rider mileage tracking", "[bicycle_rider]") {
 }
 
 /**
- * 快递员接单时间测试
+ * Test on the order acceptance time of couriers
  */
 TEST_CASE("Rider availability", "[availability]") {
     Moped_Rider rider("Test", 30.0);
