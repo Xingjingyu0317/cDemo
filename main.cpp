@@ -113,6 +113,74 @@ Order parseOrderLine(const string& line) {
 }
 
 /**
+ * 找可用的摩托车快递员
+ */
+Delivery_Rider* findAvailableMoped(deque<Delivery_Rider*>& riders, int order_time, double distance) {
+    for (size_t i = 0; i < riders.size(); i++) {
+        Delivery_Rider* rider = riders[i];
+        Moped_Rider* moped = dynamic_cast<Moped_Rider*>(rider);
+        
+        if (moped && rider->isAvailableAt(order_time) && rider->canDeliver(distance)) {
+            return rider;
+        }
+    }
+    return nullptr;
+}
+
+/**
+ * 找可用的快递员(摩托车或自行车)
+ */
+Delivery_Rider* findAvailableRider(deque<Delivery_Rider*>& riders, int order_time, double distance) {
+    for (size_t i = 0; i < riders.size(); i++) {
+        Delivery_Rider* rider = riders[i];
+        
+        if (rider->isAvailableAt(order_time) && rider->canDeliver(distance)) {
+            return rider;
+        }
+    }
+    return nullptr;
+}
+
+/**
+ * 分配订单给快递员
+ */
+bool assignOrder(deque<Delivery_Rider*>& riders, const Order& order, DailyStats& stats) {
+    Delivery_Rider* assigned_rider = nullptr;
+    
+    if (order.is_priority) {
+        assigned_rider = findAvailableMoped(riders, order.time, order.distance);
+    } else {
+        assigned_rider = findAvailableRider(riders, order.time, order.distance);
+    }
+    
+    if (assigned_rider == nullptr) {
+        stats.missed_orders++;
+        return false;
+    }
+    
+    // 计算配送时间并更新快递员可用时间
+    double delivery_time = assigned_rider->calculateDeliveryTime(order.distance);
+    int new_available_time = order.time + static_cast<int>(delivery_time);
+    assigned_rider->setAvailableTime(new_available_time);
+    
+    // 更新自行车里程
+    Bicycle_Rider* bicycle = dynamic_cast<Bicycle_Rider*>(assigned_rider);
+    if (bicycle) {
+        bicycle->addMiles(order.distance * 2.0);
+        stats.bicycle_deliveries++;
+        stats.bicycle_money += (order.is_priority ? 3.0 : 2.0);
+    } else {
+        stats.moped_deliveries++;
+        stats.moped_money += (order.is_priority ? 3.0 : 2.0);
+    }
+    
+    stats.total_deliveries++;
+    stats.total_money += (order.is_priority ? 3.0 : 2.0);
+    
+    return true;
+}
+
+/**
  * 清理快递员队列
  */
 void cleanupRiders(deque<Delivery_Rider*>& riders) {
@@ -138,25 +206,38 @@ int main(int argc, char* argv[]) {
     }
     
     deque<Delivery_Rider*> riders = initializeRiders();
+    DailyStats stats;
     
-    // 测试解析功能
     string line;
-    int line_count = 0;
+    int order_count = 0;
     
-    cout << "=== Testing Parsing Functions ===" << endl << endl;
+    cout << "=== Testing Order Assignment ===" << endl << endl;
     
-    while (getline(input_file, line) && line_count < 10) {
+    while (getline(input_file, line)) {
         if (isDateLine(line)) {
-            string filename = parseDateToFilename(line);
-            cout << "Date: " << line << " -> Output file: " << filename << endl;
-        } else if (!line.empty()) {
+            cout << "\nDate: " << line << endl;
+            cout << "---" << endl;
+        } else if (!line.empty() && order_count < 15) {
             Order order = parseOrderLine(line);
-            cout << "Order: Time=" << order.time << "min, Distance=" 
-                 << order.distance << "mi, Priority=" 
-                 << (order.is_priority ? "Yes" : "No") << endl;
+            
+            bool assigned = assignOrder(riders, order, stats);
+            
+            cout << "Order " << (order_count + 1) 
+                 << ": Time=" << order.time 
+                 << "min, Dist=" << order.distance 
+                 << "mi, " << (order.is_priority ? "Priority" : "Standard")
+                 << " -> " << (assigned ? "Assigned" : "MISSED") << endl;
+            
+            order_count++;
         }
-        line_count++;
     }
+    
+    cout << "\n=== Statistics ===" << endl;
+    cout << "Total deliveries: " << stats.total_deliveries << endl;
+    cout << "Bicycle deliveries: " << stats.bicycle_deliveries << endl;
+    cout << "Moped deliveries: " << stats.moped_deliveries << endl;
+    cout << "Missed orders: " << stats.missed_orders << endl;
+    cout << "Total money: " << stats.total_money << endl;
     
     input_file.close();
     cleanupRiders(riders);
