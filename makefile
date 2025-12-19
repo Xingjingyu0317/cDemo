@@ -4,7 +4,7 @@ CXXFLAGS = -Wall -std=c++11
 TARGET = delivery_program
 TEST_TARGET = test_program
 
-SOURCES = delivery_rider.cpp moped_rider.cpp
+SOURCES = delivery_rider.cpp moped_rider.cpp bicycle_rider.cpp
 OBJECTS = $(SOURCES:.cpp=.o)
 
 MAIN_SOURCE = main.cpp
