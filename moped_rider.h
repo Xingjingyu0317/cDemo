@@ -1,3 +1,10 @@
+/*
+moped_rider.h
+Author: Xingjingyu
+Created: 16/12/2025
+Updated: 19/12/2025
+*/
+
 #ifndef MOPED_RIDER_H
 #define MOPED_RIDER_H
 

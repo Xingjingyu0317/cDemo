@@ -1,3 +1,10 @@
+/*
+delivery_rider.h
+Author: Xingjingyu
+Created: 15/12/2025
+Updated: 19/12/2025
+*/
+
 #ifndef DELIVERY_RIDER_H
 #define DELIVERY_RIDER_H
 

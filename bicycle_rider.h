@@ -1,3 +1,10 @@
+/*
+bicycle_rider.h
+Author: Xingjingyu
+Created: 16/12/2025
+Updated: 19/12/2025
+*/
+
 #ifndef BICYCLE_RIDER_H
 #define BICYCLE_RIDER_H
 

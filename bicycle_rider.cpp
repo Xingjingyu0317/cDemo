@@ -1,3 +1,10 @@
+/*
+bicycle_rider.cpp
+Author: Xingjingyu
+Created: 16/12/2025
+Updated: 19/12/2025
+*/
+
 #include "bicycle_rider.h"
 
 /**
